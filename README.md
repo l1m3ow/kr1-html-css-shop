@@ -154,3 +154,12 @@ go test ./...
 | USB-хаб TP-Link UH400 | 1 199 ₽ | [Ситилинк](https://www.citilink.ru/catalog/haby-razvetviteli/TPA5LINK/) | [Фото](https://static.tp-link.com/upload/image-header/UH400_UN_5.0_overview_normal_20250313031556h.png) |
 
 После обновления тёмной темы Lighthouse снова показал 100/100 за доступность на всех пяти страницах. Загрузку фотографий и отсутствие горизонтальной прокрутки проверили в Chromium на ширинах 320, 375, 768 и 1440 px.
+
+## Источники технических характеристик
+
+- Logitech K120 — [DNS](https://www.dns-shop.ru/product/characteristics/5272a8b6985dd9cb/klaviatura-provodnaa-logitech-k120/).
+- Logitech M185 — [DNS](https://www.dns-shop.ru/product/01eb2ca2a93530b0/mys-besprovodnaa-logitech-m185-910-002238-seryj/).
+- Logitech H390 — [Ситилинк](https://www.citilink.ru/product/garnitura-logitech-h390-dlya-kontaktnyh-centrov-nakladnye-provodnye-ch-1978823/properties/).
+- Logitech C270 — [DNS](https://dns-shop.kg/ru/product/fac0624d2244d582/veb-kamera-logitech-c270/).
+- Xiaomi Mi LED Desk Lamp 1S — [Ситилинк](https://www.citilink.ru/product/umnyi-svetilnik-xiaomi-mi-led-desk-lamp-1s-nastolnyi-mue4105gl-1209212/).
+- TP-Link UH400 — [DNS](https://www.dns-shop.ru/product/5935aced16433330/usb-razvetvitel-tp-link-uh400/).
