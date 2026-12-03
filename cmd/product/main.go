@@ -46,7 +46,7 @@ func shortDescription(p Product) string {
 }
 
 func main() {
-	p := Product{Name: "Механическая клавиатура MK-100", Category: "Клавиатуры", Price: 4990, OldPrice: 5990, InStock: true}
+	p := Product{Name: "Logitech K120", Category: "Клавиатуры", Price: 1140, InStock: true}
 	rubles, percent := discount(p)
 	fmt.Println("Цена:", formatPrice(p.Price))
 	fmt.Printf("Скидка: %s (%d%%)\n", formatPrice(rubles), percent)
