@@ -337,7 +337,7 @@ h2 {
   margin-bottom: 18px;
   object-fit: contain;
   border-radius: 12px;
-  background: #242037;
+  background: transparent;
 }
 
 .product-card__category, .product-detail__category {
@@ -913,7 +913,7 @@ input[type="checkbox"], input[type="radio"] {
 }
 
 
-/* Фотографии товаров и ссылки на цены */
+/* Фотографии товаров с прозрачным фоном */
 .hero__visual {
   width: min(390px, 100%);
   border-radius: 24px;
@@ -921,8 +921,3 @@ input[type="checkbox"], input[type="radio"] {
   transform: none;
 }
 .hero__illustration { display: block; border-radius: 14px; transform: none; }
-.product-card__image, .product-detail__image { background: #f3f4f6; }
-.price-source { display: inline-block; color: var(--color-primary); font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; }
-.product-card .price-source { margin-bottom: .75rem; }
-.product-detail .price-source { margin-bottom: 1rem; }
-.catalog-note { color: var(--color-muted); margin-bottom: 1.25rem; }
