@@ -160,14 +160,50 @@ export function Order({ cart, query }) {
 }
 
 
+const aboutTools = [
+  ['Найдите нужное', 'Введите название модели или выберите категорию. Фильтр по цене и сортировка помогут сузить список.'],
+  ['Сохраните варианты', 'Добавьте подходящие товары в избранное, чтобы вернуться к ним позже.'],
+  ['Сравните характеристики', 'Выберите до трёх моделей и сопоставьте их цены, подключение и другие характеристики.'],
+];
+
 export function About() {
-  return <>
-    <Heading title="О нас" eyebrow={brand}>Помогаем выбрать аксессуары для учёбы, работы и игр.</Heading>
-    <section className="section"><div className="container">
-      <h2>Что такое «{brand}»</h2>
-      <p>Это учебный магазин компьютерных аксессуаров: клавиатур, мышей, гарнитур, веб-камер и других устройств для рабочего места.</p>
-      <p>В каталоге можно сравнить характеристики, сохранить понравившиеся модели и собрать корзину. Форма заказа показывает, как работает оформление: она не принимает оплату и не отправляет данные.</p>
-      <a className="button" href="catalog.html">Смотреть каталог</a>
-    </div></section>
-  </>;
+  return <div className="about-page">
+    <section className="about-screen page-heading" aria-labelledby="about-intro-title">
+      <div className="container">
+        <nav className="breadcrumbs" aria-label="Хлебные крошки">
+          <a className="breadcrumbs__link" href="index.html">Главная</a>
+          <span className="breadcrumbs__separator" aria-hidden="true">/</span>
+          <span className="breadcrumbs__current" aria-current="page">О нас</span>
+        </nav>
+        <p className="eyebrow">01 / 03 · О нас</p>
+        <h1 id="about-intro-title">Компьютерные аксессуары для твоего рабочего места</h1>
+        <p className="about-lead">«{brand}» — учебный магазин компьютерных аксессуаров. Здесь можно подобрать клавиатуру для учёбы, гарнитуру для звонков, веб-камеру для видеовстреч или USB-хаб, когда не хватает портов.</p>
+        <p className="about-lead">Мы собрали {products.length} моделей в одном каталоге. В каждой карточке есть цена, короткое описание и таблица характеристик.</p>
+        <a className="button button--secondary" href="#about-selection">Как выбрать аксессуар ↓</a>
+      </div>
+    </section>
+    <section className="about-screen section--muted" id="about-selection" aria-labelledby="about-selection-title">
+      <div className="container">
+        <p className="eyebrow">02 / 03 · Каталог</p>
+        <h2 id="about-selection-title">От поиска до короткого списка</h2>
+        <p className="about-lead">Начни с задачи. Например, если нужно подключить клавиатуру и внешний диск к ноутбуку, отфильтруй USB-хабы и сравни количество портов и тип подключения.</p>
+        <ul className="about-features">
+          {aboutTools.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}
+        </ul>
+        <a className="button button--secondary" href="#about-order">Как устроено оформление ↓</a>
+      </div>
+    </section>
+    <section className="about-screen" id="about-order" aria-labelledby="about-order-title">
+      <div className="container">
+        <p className="eyebrow">03 / 03 · Оформление</p>
+        <h2 id="about-order-title">Что происходит после выбора</h2>
+        <p className="about-lead">Открой карточку, чтобы оформить заявку на один товар, или собери несколько позиций в корзине. В корзине можно менять количество и видеть итоговую сумму.</p>
+        <p className="about-lead">Это учебный проект: заказ не передаётся на сервер, оплата не проводится. Настройки темы, избранное и корзина сохраняются в твоём браузере.</p>
+        <div className="hero__actions">
+          <a className="button" href="catalog.html">Смотреть каталог</a>
+          <a className="button button--secondary" href="contacts.html">Контакты</a>
+        </div>
+      </div>
+    </section>
+  </div>;
 }

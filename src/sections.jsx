@@ -89,8 +89,8 @@ const contactDetails = [
   { label: 'Соцсети', icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m22 3-7 19-4-8-9-4 20-7ZM22 3 11 14"/></svg>, content: <span><a href="https://vk.com/">VK</a> · <a href="https://telegram.org/">Telegram</a></span> },
 ];
 
-function ContactList({ className = '' }) {
-  return <address className={'footer-contacts ' + className}>
+function ContactList() {
+  return <address className="footer-contacts">
     {contactDetails.map(({ label, icon, content }) => <div key={label}>{icon}<div>{content}</div></div>)}
   </address>;
 }
@@ -111,9 +111,16 @@ export function Contacts() {
         </div>
       </section>
       <section className="section">
-        <div className="container">
-          <h2 className="contact-panel-title">Как с нами связаться</h2>
-          <ContactList className="contact-panel" />
+        <div className="container contacts-grid">
+          {[contactDetails[0], contactDetails[1], contactDetails[3]].map(({ label, icon, content }) => (
+            <article key={label} className="contact-card">
+              <span className="contact-card__icon">{icon}</span>
+              <h2 className="contact-card__title">{label}</h2>
+              <div className="contact-card__link">{content}</div>
+              {label === 'Телефон' && <p className="contact-card__description">{contactDetails[2].content}</p>}
+              {label === 'Почта' && <p className="contact-card__description">Для вопросов о товарах и проекте.</p>}
+            </article>
+          ))}
         </div>
       </section>
       <section className="section section--muted">
