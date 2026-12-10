@@ -40,7 +40,7 @@ await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!d
     </script>
     <link rel="stylesheet" href="css/style.css?v=react">
     <link rel="stylesheet" href="css/responsive.css?v=react">
-    <link rel="stylesheet" href="css/shop.css?v=portolis">
+    <link rel="stylesheet" href="css/shop.css?v=portolis-2">
     <script src="${output}" defer></script>
   </head>
   <body id="top">

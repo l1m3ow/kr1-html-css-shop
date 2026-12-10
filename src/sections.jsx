@@ -17,8 +17,16 @@ export function Home({items}) {
               <a className="button" href="catalog.html">Смотреть каталог</a><a className="button button--secondary" href="#advantages">Наши преимущества</a>
             </div>
           </div>
-          <div className="hero__visual">
-            <img className="hero__illustration" src="images/photo-keyboard-800-clear.webp" srcSet="images/photo-keyboard-400-clear.webp 400w, images/photo-keyboard-800-clear.webp 800w" sizes="(max-width: 760px) 90vw, 340px" width="800" height="600" alt="" />
+          <div className="hero__visual hero__visual--brand" role="img" aria-label={'Логотип «' + brand + '»'}>
+            <div className="hero-brand" aria-hidden="true">
+              <svg width="112" height="112" viewBox="0 0 96 96" fill="none">
+                <path d="M17 15L37 32H59L79 15L74 57L48 79L22 57Z" fill="currentColor" />
+                <path d="M26 50L48 65L70 50M34 47H39M57 47H62" stroke="var(--shop-on-primary)"
+                  strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M42 79H54M48 79V87" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+              <span>{brand}</span>
+            </div>
           </div>
         </div>
       </section>
@@ -81,6 +89,12 @@ const contactDetails = [
   { label: 'Соцсети', icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m22 3-7 19-4-8-9-4 20-7ZM22 3 11 14"/></svg>, content: <span><a href="https://vk.com/">VK</a> · <a href="https://telegram.org/">Telegram</a></span> },
 ];
 
+function ContactList({ className = '' }) {
+  return <address className={'footer-contacts ' + className}>
+    {contactDetails.map(({ label, icon, content }) => <div key={label}>{icon}<div>{content}</div></div>)}
+  </address>;
+}
+
 export function Contacts() {
   return (<>
 
@@ -97,12 +111,9 @@ export function Contacts() {
         </div>
       </section>
       <section className="section">
-        <div className="container contacts-grid">
-          {contactDetails.map(({ label, icon, content }) => <article className="contact-card" key={label}>
-            <span className="contact-card__icon">{icon}</span>
-            <h2 className="contact-card__title">{label}</h2>
-            <div className="contact-card__link">{content}</div>
-          </article>)}
+        <div className="container">
+          <h2 className="contact-panel-title">Как с нами связаться</h2>
+          <ContactList className="contact-panel" />
         </div>
       </section>
       <section className="section section--muted">
@@ -125,9 +136,7 @@ export function Footer({page}) {
           <div className="site-footer__brand"><Brand footer /><p>Компьютерные аксессуары</p></div>
           <nav aria-label="Навигация в подвале"><p><strong>Навигация</strong></p><Navigation page={page} footer /></nav>
           <div><p><strong>Контакты</strong></p>
-            <address className="footer-contacts">
-              {contactDetails.map(({ label, icon, content }) => <div key={label}>{icon}<div>{content}</div></div>)}
-            </address>
+            <ContactList />
           </div>
         </div>
         <p className="footer-copy">© 2026 {brand}. Все права защищены.</p>

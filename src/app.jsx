@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { products } from './products.js';
 import { Header } from './navigation.jsx';
 import { Home, Contacts, Footer } from './sections.jsx';
@@ -16,6 +17,25 @@ export function App({ page, query }) {
   const [dialog, setDialog] = useState(null);
   const [notice, setNotice] = useState('');
   const timer = useRef(null);
+  const themeTransition = useRef(null);
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      setTheme(next);
+    };
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply();
+      return;
+    }
+    themeTransition.current?.skipTransition();
+    const transition = document.startViewTransition(() => flushSync(apply));
+    themeTransition.current = transition;
+    const release = () => {
+      if (themeTransition.current === transition) themeTransition.current = null;
+    };
+    transition.finished.then(release, release);
+  };
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
   useEffect(() => () => clearTimeout(timer.current), []);
   const announce = (message) => {
@@ -53,7 +73,7 @@ export function App({ page, query }) {
   const item = products.find((entry) => entry.path === page);
   const close = () => setDialog(null);
   return <>
-    <Header page={page} light={theme === 'light'} toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+    <Header page={page} light={theme === 'light'} toggleTheme={toggleTheme}
       count={Object.values(cart).reduce((sum, qty) => sum + qty, 0)} openCart={() => setDialog('cart')} />
     <main>
       {item ? <Product item={item} shop={shop} />
