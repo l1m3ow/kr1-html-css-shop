@@ -163,3 +163,24 @@ go test ./...
 - Logitech C270 — [DNS](https://dns-shop.kg/ru/product/fac0624d2244d582/veb-kamera-logitech-c270/).
 - Xiaomi Mi LED Desk Lamp 1S — [Ситилинк](https://www.citilink.ru/product/umnyi-svetilnik-xiaomi-mi-led-desk-lamp-1s-nastolnyi-mue4105gl-1209212/).
 - TP-Link UH400 — [DNS](https://www.dns-shop.ru/product/5935aced16433330/usb-razvetvitel-tp-link-uh400/).
+
+## Каталог из 20 товаров
+
+Светлая тема, избранное, сравнение (до трёх товаров) и корзина сохраняются в браузере. В каталоге работают поиск, фильтры категорий и цены, сортировка. Форма заказа учебная: не отправляет данные и не принимает оплату. Цены для 14 новых позиций указаны как учебные примеры.
+
+Источники фотографий новых товаров:
+
+- [Samsung T7](https://www.ldlc.com/en/product/PB00334797.html)
+- [HyperX Cloud II](https://ca.hyperx.com/products/hyperx-cloud-ii)
+- [Anker 341](https://thunderboltlaptop.com/best-usb-c-hubs/)
+- [Logitech Brio 300](https://newworld.co.za/products/logitech-brio-300-full-hd-webcam-graphite)
+- [Logitech G305](https://www.pccasegear.com/products/51647/logitech-g305-lightspeed-wireless-gaming-mouse-black)
+- [Logitech K380](https://www.ergostyle.co.nz/products/logitech-k380-bluetooth-keyboard)
+- [Xiaomi Monitor Light Bar 1S](https://gearybd.com/product/mi-computer-monitor-light-bar-remote-control)
+- [Logitech C920](https://www.purplepanda.ie/logitech-c920-hd-pro-webcam-15-mp-1920-x-1080-pixels-usb-2-0-black)
+- [Logitech MX Keys Mini](https://www.coolshop.se/produkt/logitech-mx-keys-mini-minimalistisk-traadloest-belyst-tangentbord-nordisk-layout/2394YC/)
+- [Kingston Exodia](https://stylecom.ua/ua/product/usb-128gb-kingston-usb-3-2-dt-exodia-black-yellow)
+- [Logitech M650](https://media.tatacroma.com/Croma%20Assets/Computers%20Peripherals/Computer%20Accessories%20and%20Tablets%20Accessories/Images/248738_0_qqhsid.png)
+- [BenQ ScreenBar](https://www.benq.com/ja-jp/lighting/monitor-light/screenbar/buy.html)
+- [Logitech G435](https://cyccomputer.pe/38467-large_default/audifono-logitech-g-g435-lightspeed-wireless-black-con-microfono-pn981-001049.jpg)
+- [TP-Link UH700](https://www.ravate.com/img/p/2/2/9/3/0/2/229302.jpg)
