@@ -32,6 +32,7 @@ await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!d
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="${escape(description)}">
     <title>${escape(title)}</title>
+    <link rel="icon" type="image/svg+xml" href="images/technogoose.svg">
     <script>
       try {
         const savedTheme = localStorage.getItem('shop-theme');
@@ -40,7 +41,7 @@ await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!d
     </script>
     <link rel="stylesheet" href="css/style.css?v=react">
     <link rel="stylesheet" href="css/responsive.css?v=react">
-    <link rel="stylesheet" href="css/shop.css?v=portolis-3">
+    <link rel="stylesheet" href="css/shop.css?v=technogoose">
     <script src="${output}" defer></script>
   </head>
   <body id="top">

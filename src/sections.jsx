@@ -19,12 +19,7 @@ export function Home({items}) {
           </div>
           <div className="hero__visual hero__visual--brand" role="img" aria-label={'Логотип «' + brand + '»'}>
             <div className="hero-brand" aria-hidden="true">
-              <svg width="112" height="112" viewBox="0 0 96 96" fill="none">
-                <path d="M17 15L37 32H59L79 15L74 57L48 79L22 57Z" fill="currentColor" />
-                <path d="M26 50L48 65L70 50M34 47H39M57 47H62" stroke="var(--shop-on-primary)"
-                  strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M42 79H54M48 79V87" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
+              <img src="images/technogoose.svg" width="176" height="176" alt="" />
               <span>{brand}</span>
             </div>
           </div>

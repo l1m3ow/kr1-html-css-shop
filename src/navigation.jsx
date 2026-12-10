@@ -20,7 +20,8 @@ export function Navigation({ page, footer = false }) {
 
 export function Brand({ footer = false }) {
   return <a className={'site-logo' + (footer ? ' site-logo--footer' : '')} href="index.html">
-    {brand.slice(0, -brandAccent.length)}<span className="site-logo__accent">{brandAccent}</span>
+    <img className="site-logo__mark" src="images/technogoose.svg" width="34" height="34" alt="" />
+    <span>{brand.slice(0, -brandAccent.length)}<span className="site-logo__accent">{brandAccent}</span></span>
   </a>;
 }
 

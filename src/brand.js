@@ -1,2 +1,2 @@
-export const brand = 'Портолис';
-export const brandAccent = 'лис';
+export const brand = 'Техногусь';
+export const brandAccent = 'гусь';
