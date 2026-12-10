@@ -145,3 +145,13 @@
 .product-grid:has(.shop-text-actions) {
   grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
 }
+
+/* Открытые участки внутри оголовий показывают фон карточки. */
+img[src$="/photo-headphones-600-clear.webp"],
+img[src$="/photo-cloud-ii-640.webp"],
+img[src$="/photo-g435-640.webp"] {
+  mask: var(--shop-photo-mask) center / 100% 100% no-repeat;
+}
+img[src$="/photo-headphones-600-clear.webp"] { --shop-photo-mask: url("../images/mask-photo-headphones-600-clear.svg"); }
+img[src$="/photo-cloud-ii-640.webp"] { --shop-photo-mask: url("../images/mask-photo-cloud-ii-640.svg"); }
+img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-g435-640.svg"); }
