@@ -109,3 +109,39 @@
   .product-card { transition: none; }
   .product-card:hover { transform: none; }
 }
+
+/* Действия с товаром: иконки отдельно, основные ссылки и сравнение в одной строке. */
+.shop-actions .shop-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.shop-icon-button[data-shop="favorite"][aria-pressed="true"] svg { fill: currentColor; }
+.product-card__actions.shop-text-actions {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 5px;
+  align-items: stretch;
+}
+.shop-text-actions .button {
+  min-height: 44px;
+  padding: .35rem .45rem;
+  font-size: .79rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.shop-text-actions [aria-pressed="true"] {
+  color: var(--shop-on-primary);
+  background: var(--color-primary);
+}
+.product-detail__actions.shop-text-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.product-detail__actions.shop-text-actions a[href="catalog.html"] { order: 1; }
+.product-grid:has(.shop-text-actions) {
+  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
+}

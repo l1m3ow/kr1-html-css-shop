@@ -184,3 +184,11 @@ go test ./...
 - [BenQ ScreenBar](https://www.benq.com/ja-jp/lighting/monitor-light/screenbar/buy.html)
 - [Logitech G435](https://cyccomputer.pe/38467-large_default/audifono-logitech-g-g435-lightspeed-wireless-black-con-microfono-pn981-001049.jpg)
 - [TP-Link UH700](https://www.ravate.com/img/p/2/2/9/3/0/2/229302.jpg)
+
+Обновлённые фото первых пяти товаров:
+
+- [Logitech K120](https://www.palser.com/imgs/productos/productos35_6800.jpg)
+- [Logitech M185](https://www.logitech.com/en-us/products/mice/m185-wireless-mouse.910-002225.html)
+- [Logitech H390](https://www.ultrapc.ma/33380-large_default/logitech-usb-headset-h390-black.jpg)
+- [Logitech C270](https://www.logitech.com/en-us/products/webcams/c270-hd-webcam.960-000694.html)
+- [Xiaomi Mi LED Desk Lamp 1S](https://www.firstshop.co.za/cdn/shop/products/mue4105gl-other-accessories-42685786652836.png)

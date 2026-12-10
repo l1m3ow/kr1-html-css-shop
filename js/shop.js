@@ -99,7 +99,50 @@
   const compareButton = byId('compare-open');
   const cartUI = makeDialog('cart-dialog', 'Корзина');
   const compareUI = makeDialog('compare-dialog', 'Сравнение товаров');
+  const icons = {
+    favorite: '<path d="M20.8 4.9a5.4 5.4 0 0 0-7.6 0L12 6.1l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 21l8.8-8.5a5.4 5.4 0 0 0 0-7.6Z"/>',
+    cart: '<path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>'
+  };
+
+  // На главной используются те же действия, что и в каталоге.
+  document.querySelectorAll('.product-card').forEach((card) => {
+    if (card.querySelector('[data-tools]')) return;
+    const detail = card.querySelector('.product-card__actions a[href^="product"]');
+    const item = shopProducts.find(({ path }) => path === detail?.getAttribute('href'));
+    if (!item) return;
+    const { id } = item;
+    const group = node('div', '', 'shop-actions');
+    group.dataset.tools = id;
+    for (const action of ['favorite', 'compare', 'cart']) {
+      const control = node('button', action === 'compare' ? 'Сравнить' : '', 'button button--secondary');
+      control.type = 'button';
+      control.dataset.shop = action;
+      group.append(control);
+    }
+    card.append(group);
+  });
+
   const tools = [...document.querySelectorAll('[data-tools]')];
+  const compareControls = new Map();
+  for (const group of tools) {
+    const card = group.closest('.product-card, .product-detail__content');
+    const actions = card.querySelector('.product-card__actions, .product-detail__actions');
+    const compare = group.querySelector('[data-shop="compare"]');
+    const order = actions.querySelector('a[href^="order.html?product="], .product-card__button');
+    if (order) {
+      order.textContent = 'Оформить заявку';
+      order.before(compare);
+      actions.classList.add('shop-text-actions');
+    }
+    for (const [action, label] of [['favorite', 'В избранное'], ['cart', 'Добавить в корзину']]) {
+      const control = group.querySelector('[data-shop="' + action + '"]');
+      control.classList.add('shop-icon-button');
+      control.setAttribute('aria-label', label);
+      control.title = label;
+      control.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[action] + '</svg>';
+    }
+    compareControls.set(group, compare);
+  }
   const checkout = byId('checkout-summary');
   const isCheckout = checkout && new URLSearchParams(location.search).get('cart') === '1';
 
@@ -197,7 +240,7 @@
     tools.forEach((group) => {
       const id = group.dataset.tools;
       const favorite = group.querySelector('[data-shop="favorite"]');
-      const compare = group.querySelector('[data-shop="compare"]');
+      const compare = compareControls.get(group);
       favorite.setAttribute('aria-pressed', String(favorites.has(id)));
       compare.setAttribute('aria-pressed', String(compared.has(id)));
     });
@@ -215,7 +258,7 @@
 
   tools.forEach((group) => {
     group.hidden = false;
-    group.addEventListener('click', (event) => {
+    group.parentElement.addEventListener('click', (event) => {
       const id = group.dataset.tools;
       const action = event.target.closest('[data-shop]')?.dataset.shop;
       if (action === 'favorite') {
