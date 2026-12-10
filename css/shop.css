@@ -275,3 +275,17 @@ img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-
     }
   }
 }
+
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+}
+.theme-switch__rays { opacity: .35; }
+.theme-switch[aria-pressed="true"] .theme-switch__rays { opacity: 1; }
+.theme-switch[aria-pressed="true"] .theme-switch__bulb {
+  fill: #ffcb69;
+  stroke: #ffcb69;
+}
