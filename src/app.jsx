@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { products } from './products.js';
 import { Header } from './navigation.jsx';
 import { Home, Contacts, Footer } from './sections.jsx';
-import { Catalog, Order, Product, ProductCard } from './pages.jsx';
+import { About, Catalog, Order, Product, ProductCard } from './pages.jsx';
 import { byId, Cart, Compare, useStored, validCart, validIds } from './store.jsx';
 
 const normalizeTheme = (value) => (value === 'light' || value === '"light"') ? 'light' : 'dark';
@@ -58,12 +58,16 @@ export function App({ page, query }) {
     <main>
       {item ? <Product item={item} shop={shop} />
         : page === 'catalog.html' ? <Catalog shop={shop} />
+        : page === 'about.html' ? <About />
         : page === 'contacts.html' ? <Contacts />
         : page === 'order.html' ? <Order query={query} cart={cart} />
         : <Home items={products.slice(0, 3).map((entry) => <ProductCard item={entry} key={entry.id} shop={shop} />)} />}
     </main>
     <Footer page={page} />
-    <a className="back-to-top" href="#top" aria-label="Вернуться в начало страницы" title="Наверх"><span className="back-to-top__icon" aria-hidden="true">↑</span></a>
+    <a className="back-to-top" href="#top" aria-label="Вернуться в начало страницы" title="Наверх"><svg className="back-to-top__icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 11 6-6 6 6m-6-6v15" />
+    </svg></a>
     <p className="shop-status" role="status">{notice}</p>
     {dialog === 'cart' && <Cart cart={cart} change={changeCart} close={close} />}
     {dialog === 'compare' && <Compare selected={selected} toggle={toggleCompare} close={close} />}

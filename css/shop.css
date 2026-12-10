@@ -169,3 +169,31 @@ img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-
 @media (max-width: 380px) {
   .product-actions:not(.product-actions--detail) .product-action--primary svg { display: none; }
 }
+
+/* Мобильный подвал: логотип над двумя колонками. */
+.footer-contacts > div { min-width: 0; }
+.footer-contacts > div > div { min-width: 0; overflow-wrap: anywhere; }
+.contact-card__link a { color: inherit; }
+@media (max-width: 770px) {
+  .site-footer__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 12px; }
+  .site-footer__brand { grid-column: 1 / -1; }
+  .footer-contacts { font-size: .88rem; }
+  .footer-contacts svg { width: 16px; height: 16px; }
+}
+
+.back-to-top {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 4px 0 var(--color-primary), 0 9px 22px rgba(0, 0, 0, .24);
+}
+.back-to-top .back-to-top__icon { color: var(--color-primary); transition: transform .18s ease; }
+.back-to-top:hover { background: var(--color-accent); transform: translateY(-2px); }
+.back-to-top:hover .back-to-top__icon { transform: translateY(-3px); }
+.back-to-top:active { transform: translateY(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top, .back-to-top .back-to-top__icon { transition: none; }
+}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { brand } from './brand.js';
 import { products } from './products.js';
 import { byId, cartTotal, categories, Icon, money, orderLink } from './store.jsx';
 import { OrderFields, OrderLayout } from './sections.jsx';
@@ -156,4 +157,17 @@ export function Order({ cart, query }) {
     <p className="success-message" role="status" hidden={!submitted}>Форма заполнена корректно. Это демо: данные не отправляются на сервер.</p>
   </form>;
   return <OrderLayout form={form} />;
+}
+
+
+export function About() {
+  return <>
+    <Heading title="О нас" eyebrow={brand}>Помогаем выбрать аксессуары для учёбы, работы и игр.</Heading>
+    <section className="section"><div className="container">
+      <h2>Что такое «{brand}»</h2>
+      <p>Это учебный магазин компьютерных аксессуаров: клавиатур, мышей, гарнитур, веб-камер и других устройств для рабочего места.</p>
+      <p>В каталоге можно сравнить характеристики, сохранить понравившиеся модели и собрать корзину. Форма заказа показывает, как работает оформление: она не принимает оплату и не отправляет данные.</p>
+      <a className="button" href="catalog.html">Смотреть каталог</a>
+    </div></section>
+  </>;
 }

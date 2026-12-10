@@ -1,5 +1,6 @@
 import { build } from 'esbuild';
 import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
+import { brand } from '../src/brand.js';
 import { products } from '../src/products.js';
 
 await mkdir('assets', { recursive: true });
@@ -16,11 +17,12 @@ const built = await build({
 });
 const output = Object.keys(built.metafile.outputs).find((path) => path.endsWith('.js'));
 const pages = [
-  ['index.html', 'ShopProject — компьютерные аксессуары', 'Компьютерные аксессуары для учёбы, работы и отдыха.'],
-  ['catalog.html', 'Каталог — ShopProject', 'Двадцать моделей: клавиатуры, мыши, гарнитуры и другие аксессуары.'],
-  ['contacts.html', 'Контакты — ShopProject', 'Адрес, карта и часы работы ShopProject.'],
-  ['order.html', 'Оформление заказа — ShopProject', 'Учебная форма оформления заказа ShopProject.'],
-  ...products.map(({path, title, description}) => [path, title + ' — ShopProject', description]),
+  ['index.html', brand + ' — компьютерные аксессуары', 'Компьютерные аксессуары для учёбы, работы и отдыха.'],
+  ['catalog.html', 'Каталог — ' + brand, 'Двадцать моделей: клавиатуры, мыши, гарнитуры и другие аксессуары.'],
+  ['about.html', 'О нас — ' + brand, 'О проекте и возможностях каталога.'],
+  ['contacts.html', 'Контакты — ' + brand, 'Адрес, карта и часы работы.'],
+  ['order.html', 'Оформление заказа — ' + brand, 'Учебная форма оформления заказа.'],
+  ...products.map(({path, title, description}) => [path, title + ' — ' + brand, description]),
 ];
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!doctype html>
@@ -38,7 +40,7 @@ await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!d
     </script>
     <link rel="stylesheet" href="css/style.css?v=react">
     <link rel="stylesheet" href="css/responsive.css?v=react">
-    <link rel="stylesheet" href="css/shop.css?v=react">
+    <link rel="stylesheet" href="css/shop.css?v=portolis">
     <script src="${output}" defer></script>
   </head>
   <body id="top">
@@ -50,4 +52,4 @@ await Promise.all(pages.map(([file, title, description]) => writeFile(file, `<!d
 for (const name of await readdir('assets')) {
   if (/^shop-[A-Z0-9]+\.js$/.test(name) && 'assets/' + name !== output) await unlink('assets/' + name);
 }
-console.log(`ShopProject: ${pages.length} страниц, ${output}`);
+console.log(`${brand}: ${pages.length} страниц, ${output}`);
