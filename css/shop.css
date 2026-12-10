@@ -110,42 +110,6 @@
   .product-card:hover { transform: none; }
 }
 
-/* Действия с товаром: иконки отдельно, основные ссылки и сравнение в одной строке. */
-.shop-actions .shop-icon-button {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-}
-.shop-icon-button[data-shop="favorite"][aria-pressed="true"] svg { fill: currentColor; }
-.product-card__actions.shop-text-actions {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  gap: 5px;
-  align-items: stretch;
-}
-.shop-text-actions .button {
-  min-height: 44px;
-  padding: .35rem .45rem;
-  font-size: .79rem;
-  line-height: 1.15;
-  text-align: center;
-}
-.shop-text-actions [aria-pressed="true"] {
-  color: var(--shop-on-primary);
-  background: var(--color-primary);
-}
-.product-detail__actions.shop-text-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.product-detail__actions.shop-text-actions a[href="catalog.html"] { order: 1; }
-.product-grid:has(.shop-text-actions) {
-  grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
-}
-
 /* Открытые участки внутри оголовий показывают фон карточки. */
 img[src$="/photo-headphones-600-clear.webp"],
 img[src$="/photo-cloud-ii-640.webp"],
@@ -155,3 +119,48 @@ img[src$="/photo-g435-640.webp"] {
 img[src$="/photo-headphones-600-clear.webp"] { --shop-photo-mask: url("../images/mask-photo-headphones-600-clear.svg"); }
 img[src$="/photo-cloud-ii-640.webp"] { --shop-photo-mask: url("../images/mask-photo-cloud-ii-640.svg"); }
 img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-g435-640.svg"); }
+
+/* Product actions share one baseline; utility icons stay visually separate. */
+.product-grid:has(.product-actions) { grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); }
+.product-card__media-link { display: block; }
+.catalog-compare { margin-bottom: 18px; }
+.product-actions { display: grid; gap: .55rem; margin-block: 0 .25rem; }
+.product-actions__main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+.product-actions--detail .product-actions__main { grid-template-columns: repeat(2, minmax(0, max-content)); }
+.product-actions__icons { display: flex; justify-content: flex-end; gap: .35rem; }
+.product-actions--detail .product-actions__icons { justify-content: flex-start; }
+.product-action {
+  min-height: 44px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  padding: .35rem .3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  color: var(--color-text);
+  background: transparent;
+  text-decoration: none;
+  text-align: center;
+  font: inherit;
+  font-size: .79rem;
+  font-weight: 720;
+  line-height: 1.15;
+  cursor: pointer;
+}
+.product-actions--detail .product-action { padding-inline: .75rem; }
+.product-action--primary { background: var(--color-primary); color: var(--shop-on-primary); border-color: var(--color-primary); }
+.product-action--secondary:hover, .product-action--icon:hover { border-color: var(--color-primary); }
+.product-action--primary:hover { background: var(--color-primary-dark); color: #fff; border-color: var(--color-primary-dark); }
+.product-action[aria-pressed="true"] { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-accent); }
+.product-action--favorite[aria-pressed="true"] svg { fill: currentColor; }
+.product-action--icon { width: 44px; padding: 0; }
+.product-back { display: inline-block; margin-top: .55rem; }
+@media (max-width: 380px) {
+  .product-actions:not(.product-actions--detail) .product-action--primary svg { display: none; }
+}

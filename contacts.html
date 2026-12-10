@@ -1,129 +1,23 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Контакты и режим работы учебного интернет-магазина ShopProject."
-    >
+    <meta name="description" content="Адрес, карта и часы работы ShopProject.">
     <title>Контакты — ShopProject</title>
-    <link rel="stylesheet" href="css/style.css?v=dark-clean">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/shop.css?v=1">
-    <script src="js/theme.js?v=1"></script>
-    <script src="js/shop-data.js?v=1" defer></script>
-    <script src="js/shop.js?v=1" defer></script>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('shop-theme');
+        if (savedTheme === 'light' || savedTheme === '"light"') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=react">
+    <link rel="stylesheet" href="css/responsive.css?v=react">
+    <link rel="stylesheet" href="css/shop.css?v=react">
+    <script src="assets/shop-NSO3WZIR.js" defer></script>
   </head>
   <body id="top">
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="site-logo" href="index.html">Shop<span class="site-logo__accent">Project</span></a>
-        <nav class="site-nav" aria-label="Основная навигация">
-          <ul class="site-nav__list">
-            <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
-            <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
-            <li class="site-nav__item">
-              <a class="site-nav__link site-nav__link--active" href="contacts.html" aria-current="page">Контакты</a>
-            </li>
-          </ul>
-        </nav>
-        <div class="header-tools">
-          <button type="button" class="shop-tool" id="theme-toggle" aria-pressed="false" hidden>Светлая тема</button>
-          <button type="button" class="shop-tool" id="cart-open" hidden>Корзина (0)</button>
-        </div>
-      </div>
-    </header>
-    <main>
-      <section class="page-heading">
-        <div class="container">
-          <nav class="breadcrumbs" aria-label="Хлебные крошки">
-            <a href="index.html" class="breadcrumbs__link">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Контакты</span>
-          </nav>
-          <p class="eyebrow">На связи</p>
-          <h1 class="page-heading__title">Контакты</h1>
-          <p class="page-heading__description">
-            Телефон, почта, адрес и часы работы.
-          </p>
-        </div>
-      </section>
-      <section class="section">
-        <div class="container contacts-grid">
-          <article class="contact-card">
-            <span aria-hidden="true" class="contact-card__icon">☎</span>
-            <h2 class="contact-card__title">Телефон</h2>
-            <span class="contact-card__link">+7 (495) 123-45-67</span>
-            <p class="contact-card__description">Пн–пт: 09:00–21:00; сб: 10:00–20:00; вс: 10:00–18:00</p>
-          </article>
-          <article class="contact-card">
-            <span aria-hidden="true" class="contact-card__icon">@</span>
-            <h2 class="contact-card__title">E-mail</h2>
-            <span class="contact-card__link">shop@example.com</span>
-            <p class="contact-card__description">Ответим в течение рабочего дня</p>
-          </article>
-          <article class="contact-card">
-            <span aria-hidden="true" class="contact-card__icon">⌖</span>
-            <h2 class="contact-card__title">Адрес</h2>
-            <address class="contact-card__address">г. Москва, проспект Вернадского, 78</address>
-            <p class="contact-card__description">Адрес указан для примера</p>
-          </article>
-        </div>
-      </section>
-      <section class="section section--muted">
-        <div class="container">
-          <p class="eyebrow">Как добраться</p>
-          <h2>Карта</h2>
-          <p>Москва, проспект Вернадского, 78</p>
-          <iframe class="shop-map" title="Карта: Москва, проспект Вернадского, 78" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2078&amp;z=16"></iframe>
-          <p><a class="button button--secondary" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2078">Открыть в Яндекс Картах</a></p>
-        </div>
-      </section>
-      <section class="section">
-        <div class="container schedule">
-          <div>
-            <p class="eyebrow">График</p>
-            <h2>Режим работы</h2>
-            <p></p>
-          </div>
-          <dl class="schedule__list">
-            <div class="schedule__row">
-              <dt>Понедельник–пятница</dt>
-              <dd class="schedule__time">09:00–21:00</dd>
-            </div>
-            <div class="schedule__row">
-              <dt>Суббота</dt>
-              <dd class="schedule__time">10:00–20:00</dd>
-            </div>
-            <div class="schedule__row">
-              <dt>Воскресенье</dt>
-              <dd class="schedule__time">10:00–18:00</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="site-footer__inner">
-          <div><a class="site-logo site-logo--footer" href="index.html">Shop<span class="site-logo__accent">Project</span></a><p>Компьютерные аксессуары</p></div>
-          <nav aria-label="Навигация в подвале"><p><strong>Навигация</strong></p><ul><li><a class="site-footer__link" href="index.html">Главная</a></li><li><a class="site-footer__link" href="catalog.html">Каталог</a></li><li><a class="site-footer__link" href="product.html">Товар</a></li><li><a class="site-footer__link" href="order.html">Оформить заказ</a></li><li><a class="site-footer__link" href="contacts.html" aria-current="page">Контакты</a></li></ul></nav>
-          <div><p><strong>Контакты</strong></p>
-            <address class="footer-contacts">
-              <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2078"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Москва, проспект Вернадского, 78</span></a>
-              <a href="tel:+74951234567"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 2-4 2-7 1C8 19 5 16 3 10 2 7 2 3 4 3Z"/></svg><span>+7 (495) 123-45-67</span></a>
-              <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/></svg><span>Пн–пт 09:00–21:00 · сб 10:00–20:00 · вс 10:00–18:00</span></span>
-              <a href="mailto:shop@example.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>shop@example.com</span></a>
-              <span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 3-7 19-4-8-9-4 20-7ZM22 3 11 14"/></svg><span>Соцсети: <a href="https://vk.com/">VK</a> · <a href="https://telegram.org/">Telegram</a></span></span>
-            </address>
-          </div>
-        </div>
-        <p class="footer-copy">© 2026 ShopProject</p>
-      </div>
-    </footer>
-    <a class="back-to-top" href="#top" aria-label="Вернуться в начало страницы" title="Наверх">
-      <span class="back-to-top__icon" aria-hidden="true">↑</span>
-    </a>
+    <div id="root"></div>
+    <noscript>Для работы магазина включите JavaScript.</noscript>
   </body>
 </html>
