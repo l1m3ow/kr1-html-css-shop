@@ -121,7 +121,11 @@ img[src$="/photo-cloud-ii-640.webp"] { --shop-photo-mask: url("../images/mask-ph
 img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-g435-640.svg"); }
 
 /* Product actions share one baseline; utility icons stay visually separate. */
-.product-grid:has(.product-actions) { grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); }
+/* Пустые колонки остаются на месте после фильтрации каталога. */
+.product-grid { grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr)); }
+.catalog-content .product-card { width: 100%; max-width: 420px; }
+.catalog-content .product-card__media-link { min-width: 0; }
+.site-nav__link[href="order.html"] { white-space: nowrap; }
 .product-card__media-link { display: block; }
 .catalog-compare { margin-bottom: 18px; }
 .product-actions { display: grid; gap: .55rem; margin-block: 0 .25rem; }
@@ -130,7 +134,7 @@ img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .35rem;
 }
-.product-actions--detail .product-actions__main { grid-template-columns: repeat(2, minmax(0, max-content)); }
+.product-actions--detail .product-actions__main { display: flex; flex-wrap: wrap; }
 .product-actions__icons { display: flex; justify-content: flex-end; gap: .35rem; }
 .product-actions--detail .product-actions__icons { justify-content: flex-start; }
 .product-action {
@@ -154,7 +158,8 @@ img[src$="/photo-g435-640.webp"] { --shop-photo-mask: url("../images/mask-photo-
   cursor: pointer;
 }
 .product-actions--detail .product-action { padding-inline: .75rem; }
-.product-action--primary { background: var(--color-primary); color: var(--shop-on-primary); border-color: var(--color-primary); }
+.product-action--primary { background: var(--color-primary); color: var(--shop-on-primary); border-color: var(--color-primary); white-space: nowrap; }
+.product-action--primary svg { flex: 0 0 auto; }
 .product-action--secondary:hover, .product-action--icon:hover { border-color: var(--color-primary); }
 .product-action--primary:hover { background: var(--color-primary-dark); color: #fff; border-color: var(--color-primary-dark); }
 .product-action[aria-pressed="true"] { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-accent); }
